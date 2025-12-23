@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SKYVAULT | Files</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background:#f2f6ff; padding:40px; text-align:center; }
+    h1 { color:#222; }
+    table { margin:auto; border-collapse:collapse; width:70%; background:white; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    th, td { padding:12px; border-bottom:1px solid #ddd; }
+    th { background:#4c9aff; color:white; }
+    a { color:#007bff; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <h1>📁 Uploaded Files</h1>
+  <table>
+    <tr>
+      <th>File Name</th>
+      <th>Action</th>
+    </tr>
+    {% for file in files %}
+    <tr>
+      <td>{{ file }}</td>
+      <td><a href="/download/{{ file }}">Download</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <br>
+  <a href="/dashboard">⬅ Back to Dashboard</a>
+</body>
+</html>

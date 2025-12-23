@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SKYVAULT | Admin Dashboard</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background:#eaf2ff; padding:30px; }
+    h1 { color:#222; text-align:center; }
+    table { width:80%; margin:auto; border-collapse:collapse; background:white; box-shadow:0 4px 10px rgba(0,0,0,0.1); border-radius:10px; }
+    th, td { padding:15px; text-align:center; border-bottom:1px solid #ddd; }
+    th { background:#4c9aff; color:white; }
+    a { text-decoration:none; color:#007bff; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <h1>👩‍🏫 Admin Dashboard</h1>
+  <table>
+    <tr>
+      <th>Student Username</th>
+      <th>Files Uploaded</th>
+      <th>View Files</th>
+    </tr>
+    {% for user, count in students %}
+    <tr>
+      <td>{{ user }}</td>
+      <td>{{ count }}</td>
+      <td><a href="/admin/view/{{ user }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <br><center><a href="/logout">Logout</a></center>
+</body>
+</html>

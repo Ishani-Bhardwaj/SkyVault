@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKYVAULT | Dashboard</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #6dd5fa, #ffffff); text-align:center; padding:50px; }
+    .container { background:white; border-radius:20px; box-shadow:0 4px 10px rgba(0,0,0,0.2); padding:40px 60px; display:inline-block; }
+    .btn { background:#4c9aff; color:white; padding:12px 25px; margin:10px; border:none; border-radius:8px; cursor:pointer; text-decoration:none; display:inline-block; font-size:16px; }
+    .btn:hover { background:#2f77ff; }
+    label { cursor:pointer; background:#4c9aff; color:white; padding:10px 25px; border-radius:8px; }
+    input[type="file"] { display:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>☁ Welcome, {{ username }}!</h1>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <label for="fileInput">Choose File</label>
+      <input type="file" name="file" id="fileInput">
+      <button type="submit" class="btn">Upload</button>
+    </form>
+    <a href="/files" class="btn">View Uploaded Files</a>
+    <a href="/logout" class="btn">Logout</a>
+  </div>
+</body>
+</html>
